@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package orders.v1;
+
+option go_package = "github.com/you/grpc-rest-perf-lab/proto/orders/v1;ordersv1";
+
+import "google/protobuf/struct.proto";
+
+// NOTE:
+// This sample repo intentionally avoids protoc codegen to stay self-contained.
+// The gRPC service uses google.protobuf.Struct payloads and manually-registered handlers.
+// You still get: unary + streaming RPCs, deadlines, metadata, interceptors, reflection,
+// and a fair REST vs gRPC performance comparison.
+
+service OrdersService {
+  // Unary
+  rpc CreateOrder(google.protobuf.Struct) returns (google.protobuf.Struct);
+  rpc GetOrder(google.protobuf.Struct) returns (google.protobuf.Struct);
+
+  // Server streaming
+  rpc ListOrders(google.protobuf.Struct) returns (stream google.protobuf.Struct);
+
+  // Client streaming
+  rpc BatchCreateOrders(stream google.protobuf.Struct) returns (google.protobuf.Struct);
+}

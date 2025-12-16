@@ -1,0 +1,2 @@
+GET http://127.0.0.1:8080/v1/orders/1
+Authorization: Bearer demo

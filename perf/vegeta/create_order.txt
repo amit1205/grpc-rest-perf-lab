@@ -1,0 +1,5 @@
+POST http://127.0.0.1:8080/v1/orders
+Content-Type: application/json
+Authorization: Bearer demo
+
+{"id":"{{ID}}","user_id":"u1","items":[{"sku":"sku-1","qty":1},{"sku":"sku-2","qty":2}]}

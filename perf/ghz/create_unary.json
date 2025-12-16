@@ -1,0 +1,55 @@
+{
+  "proto": "proto/orders/v1/orders.proto",
+  "import-paths": [
+    "proto"
+  ],
+  "call": "orders.v1.OrdersService.CreateOrder",
+  "insecure": true,
+  "concurrency": 50,
+  "rps": 1000,
+  "duration": "20s",
+  "timeout": "2s",
+  "metadata": {
+    "authorization": "Bearer demo"
+  },
+  "data": {
+    "fields": {
+      "id": {
+        "stringValue": "{{.RequestNumber}}"
+      },
+      "user_id": {
+        "stringValue": "u1"
+      },
+      "items": {
+        "listValue": {
+          "values": [
+            {
+              "structValue": {
+                "fields": {
+                  "sku": {
+                    "stringValue": "sku-1"
+                  },
+                  "qty": {
+                    "numberValue": 1
+                  }
+                }
+              }
+            },
+            {
+              "structValue": {
+                "fields": {
+                  "sku": {
+                    "stringValue": "sku-2"
+                  },
+                  "qty": {
+                    "numberValue": 2
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
